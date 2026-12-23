@@ -1,0 +1,713 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{plain}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+
+\title{Decomposing complete graphs into square grids and tori}
+\author{Bal\'azs Pej\'o\\[2pt] {\small CrySyS Lab, Budapest University of Technology and Economics, Budapest, Hungary}\\ {\small\texttt{pejo@crysys.hu}}}
+\date{}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\cp}{\mathbin{\square}}
+\newcommand{\Cay}{\operatorname{Cay}}
+\newcommand{\Aut}{\operatorname{Aut}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study decompositions of the edge set of a complete graph into copies of a Cartesian product of paths or of cycles. Danai, Kou, Latto, Mouli and Propp named $P_7\cp P_7$ and $C_{15}\cp C_{15}$ as the simplest cases they could not resolve. We give an explicit decomposition of $K_{49}$ into $14$ copies of $P_7\cp P_7$. We prove that for every odd $n\ge3$ and every power $d$ of $2$, the graph $K_{n^d}$ decomposes into copies of the $d$-fold Cartesian power of $C_n$; the case $d=2$, $n=15$ settles the second case. For $n=2^k\ge4$ and every $d\ge1$ we prove that $K_{n^d}$ decomposes into copies of the $d$-fold Cartesian power of $P_n$ if and only if $2d$ divides $n(n^d-1)/(n-1)$. We also decompose $K_{144}$ into $39$ copies of $P_{12}\cp P_{12}$. If $m\ge3$ divides $n$, where $n\le m^2$ or $n/m$ is prime, and $(m,n)\ne(3,51)$, then $K_{mn}$ decomposes into copies of $C_m\cp C_n$ if and only if $mn\equiv1\pmod 4$. Finally, for odd $n$ the automorphism group of a decomposition of $K_{n^2}$ into copies of $P_n\cp P_n$ has odd order, and only the identity fixes a copy.
+\end{abstract}
+
+\noindent\textbf{Keywords:} graph decomposition, graph design, Cartesian product, grid graph, toroidal grid, Hamilton cycle, matroid partition.
+
+\noindent\textbf{MSC 2020:} 05C51 (primary); 05B30, 05C70, 05C76 (secondary).
+
+\section{Introduction}\label{sec:intro}
+
+A \emph{decomposition} of a graph $K$ into copies of a graph $G$ is a partition of the edge set of $K$ into subgraphs isomorphic to $G$. In the 19th century Walecki decomposed the complete graph $K_n$ into Hamilton cycles for odd $n$, and his construction, slightly modified, decomposes $K_n$ into Hamilton paths for even $n$ \cite{Alspach,Danai}. Danai, Kou, Latto, Mouli and Propp \cite{Danai} ask for the two-dimensional analogue. The \emph{Cartesian product} $G\cp H$ has the vertex set $V(G)\times V(H)$, and two vertices are adjacent if they agree in one coordinate and are adjacent in the other. So $P_n\cp P_n$, a product of two paths on $n$ vertices, is the ordinary $n\times n$ grid, and $C_m\cp C_n$, a product of two cycles, is the $m\times n$ grid drawn on a torus. We call them an \emph{$n$-grid} and an \emph{$(m,n)$-torus}. The question is when $K_{n^2}$ decomposes into $n$-grids, or into $(n,n)$-tori. In other words, $n^2$ people are to be seated in an $n\times n$ square several times, so that any two of them are neighbours exactly once.
+
+In this paper a \emph{grid design of order $n$} is a decomposition of $K_{n^2}$ into $n$-grids, and an \emph{$(m,n)$-torus design}, $m,n\ge3$, is a decomposition of $K_{mn}$ into $(m,n)$-tori. Every copy spans all points. An $n$-grid has $2n(n-1)$ edges and an $(m,n)$-torus has $2mn$, so
+\begin{itemize}
+\item a grid design of order $n$ has $n(n+1)/4$ grids, and $n\equiv0$ or $3\pmod4$;
+\item an $(m,n)$-torus design has $(mn-1)/4$ tori, and $mn\equiv1\pmod4$.
+\end{itemize}
+Danai et al.\ \cite{Danai} construct $(n,n)$-torus designs when $n$ is an odd prime or the square of an odd prime, and a grid design of order $4$ (the first such design was found by Ed Kirkby with a computer, as they report); they also prove that there is no grid design of order $3$. They write: ``The simplest cases we were unable to resolve are $C_{15}\cp C_{15}$ and $P_7\cp P_7$.'' They suggest that grids of side divisible by $4$ might yield to a variant of their method, and they name higher powers and products $C_m\cp C_n$ as natural next cases.
+
+\subsection{Results}
+
+We settle both cases. The first has an explicit solution.
+
+\begin{mainthm}\label{thm:A}
+The graph $K_{49}$ decomposes into $14$ copies of $P_7\cp P_7$. One such decomposition consists of the two grids of Figure~\ref{fig:seven} and their images under the powers of the permutation that adds $1$ modulo $7$ to the residue of each point.
+\end{mainthm}
+
+The second case belongs to a general theorem. For a graph $G$ we write $G^{\cp d}$ for the $d$-fold Cartesian power $G\cp\dots\cp G$.
+
+\begin{mainthm}\label{thm:B}
+Let $n\ge3$ be odd and let $d=2^k$ with $k\ge0$. Then $K_{n^d}$ decomposes into $(n^d-1)/(2d)$ copies of $C_n^{\cp d}$. In particular, an $(n,n)$-torus design exists for every odd $n\ge3$, and $K_{225}$ decomposes into $56$ copies of $C_{15}\cp C_{15}$.
+\end{mainthm}
+
+For grids whose side is a power of $2$ the edge count decides everything, in every dimension.
+
+\begin{mainthm}\label{thm:C}
+Let $n=2^k$ with $k\ge2$, and let $d\ge1$. Then $K_{n^d}$ decomposes into copies of $P_n^{\cp d}$ if and only if $2d$ divides $n(n^d-1)/(n-1)$. In particular, a grid design of order $n$ exists for every $n=2^k\ge4$. If $d$ is a power of $2$, the condition is that $2d$ divides $n$.
+\end{mainthm}
+
+The first multiple of $4$ that is not a power of $2$ also has a design.
+
+\begin{mainthm}\label{thm:D}
+The graph $K_{144}$ decomposes into $39$ copies of $P_{12}\cp P_{12}$.
+\end{mainthm}
+
+The design is developed from the $36$ labels in Figure~\ref{fig:twelve}. It is an instance of a sufficient condition for every $n\equiv0\pmod4$ (Proposition~\ref{prop:quarter}), which reduces the search for a grid design of order $n$ to a labelling of $n^2/4$ cells.
+
+For rectangular tori we treat the case that one side divides the other.
+
+\begin{mainthm}\label{thm:E}
+Let $m\ge3$ divide $n$, and suppose that $n\le m^2$ or that $n/m$ is a prime. If $(m,n)\ne(3,51)$, then an $(m,n)$-torus design exists if and only if $mn\equiv1\pmod4$.
+\end{mainthm}
+
+We do not know whether a $(3,51)$-torus design exists. Every $(m,n)$-torus design gives an $(mr,nr)$-torus design for each odd $r\ge3$ (Proposition~\ref{prop:lift}). Computer-found designs show that every pair $m,n\ge3$ with $mn\equiv1\pmod4$ and $mn\le49$ has one (Proposition~\ref{prop:small}).
+
+An \emph{automorphism} of a design is a permutation of the points that maps copies to copies. For odd $n$ we show that the automorphism group of a grid design of order $n$ has odd order dividing $n(n+1)/4$, and that no automorphism except the identity fixes a grid or two points (Theorem~\ref{thm:aut}). For $n=7$ the group is trivial or cyclic of order $7$, and the design of Theorem~\ref{thm:A} attains the second case.
+
+\subsection{Relation to earlier work}
+
+We know of no earlier decomposition for Theorem~\ref{thm:A}; the case was left open in \cite{Danai}. To our knowledge Theorem~\ref{thm:D}, Proposition~\ref{prop:quarter} and the results on rectangular tori are also new.
+
+El-Zanati, Plantholt and Vanden Eynden \cite{EPV} study decompositions into generalized cubes $K_q^{\cp d}$. Their Theorem~3 states that if $q$ is a prime power and $(q^d-1)/(q-1)=ad+r$ with $0\le r<d$, then $K_{q^d}$ decomposes into $a$ copies of $K_q^{\cp d}$ and $q^{d-r}$ vertex-disjoint copies of $K_q^{\cp r}$. If $r=0$, then a decomposition of $K_q$ into Hamilton cycles or paths refines the cubes. This gives Theorem~\ref{thm:C} for odd $d$ and, with their Theorem~4 on the divisibility, Theorem~\ref{thm:B} for all odd prime powers $n$. If $d$ and $q$ are even, then $(q^d-1)/(q-1)$ is odd and this route is closed. To our knowledge Theorem~\ref{thm:C} is new for even $d$.
+
+The proof of Theorem~\ref{thm:B} combines two standard facts, Walecki's theorem and the isomorphism between $C_n\cp C_n$ and the direct product $C_n\times C_n$ for odd $n$. The second fact is an exercise in the \emph{Handbook of Product Graphs} \cite{HIK}, as quoted in \cite{MKA}, where it is shown that for nontrivial connected graphs $G$ and $H$ the products $G\cp H$ and $G\times H$ are isomorphic only in this case. The expansion of a direct product into products of Hamilton cycles is also known: it belongs to the study of Hamilton decompositions of direct products, where Bermond \cite{Bermond} proved, as quoted in \cite{PS}, that $G\times H$ has a decomposition into Hamilton cycles if $G$ and $H$ have one and at least one of them has odd order. We have not found Theorem~\ref{thm:B} stated for $n=15$ or for all odd $n$.
+
+For large $n$, the existence of torus designs would also follow from a conjecture of Glock, Joos, Kim, K\"uhn and Osthus \cite[Conjecture~1.4]{GJKKO}, by which $K_n$ decomposes into any given regular spanning graphs of bounded degree whose degrees add up to $n-1$. Designs on the torus also occur in statistics, in the construction of two-dimensional designs for correlated errors by Morgan and Uddin \cite{MU}.
+
+The argument for automorphism groups is that of Buratti, Lovegrove and Traetta \cite[proof of Theorem~3.2]{BLT} for decompositions of $K_n$ into Hamilton cycles: an involution reverses an edge and therefore fixes the copy that contains it. The outcome differs. A Hamilton cycle system can have an automorphism group of even order, for example the affine group $\mathrm{AGL}(1,p)$, but a grid design of odd order cannot.
+
+\subsection{Ideas of the proofs}
+
+For Theorem~\ref{thm:B} with $d=2$ we split $K_n$ into Hamilton cycles $H_1,\dots,H_h$. Pairs of points of $V\times V$ that agree in one coordinate are covered by the tori $H_i\cp H_i$. The other pairs are covered by the direct products $H_i\times H_j$, and for odd $n$ these are tori too. Higher powers follow by induction.
+
+For Theorem~\ref{thm:C} the points form the space $\F_n^d$, and the edges are sorted by direction. A set of $d$ independent directions carries a product $K_n^{\cp d}$, which splits into grids. For even $d$ the number of directions is odd, so they cannot all be grouped in this way. We construct special sets of directions that carry grids although their size is not a multiple of $d$; for $d=2$ this is a set of three directions. The grids are obtained by repeated folding: a doubling step replaces each point by $2^d$ points and each grid by two grids of twice the side. The matroid partition theorem of Edmonds \cite{Edmonds} arranges the remaining directions into bases.
+
+For Theorem~\ref{thm:E} we sort the edges into translation classes and split unions of classes into tori by walks whose steps change according to small explicit arrays. In Theorem~\ref{thm:D} one grid with a rotational symmetry of order $4$ is developed by a group of order $132$.
+
+\subsection{What is computed}
+
+Theorem~\ref{thm:B}, Theorem~\ref{thm:C} and the propositions on automorphisms, lifting and the reduction for $n\equiv0\pmod4$ are proved by hand. Theorems~\ref{thm:A} and~\ref{thm:D} rest on explicit labels found by computer; that they form designs is a finite check. Theorem~\ref{thm:E} is proved by hand except for the pairs $(3,15)$ and $(5,25)$, whose designs are computed. Section~\ref{sec:comp} describes the computations.
+
+\section{Preliminaries}\label{sec:prelim}
+
+The \emph{direct product} $G\times H$ has the vertex set $V(G)\times V(H)$, and $(a,b)$ is adjacent to $(a',b')$ if $aa'\in E(G)$ and $bb'\in E(H)$. Let $\Gamma$ be a finite abelian group. For $g\in\Gamma$ with $2g\ne0$, the \emph{class} of $g$ is the set of the $|\Gamma|$ edges $\{v,v+g\}$, $v\in\Gamma$; the classes of $g$ and $-g$ are equal. $\Cay(\Gamma;g_1,\dots,g_s)$ is the graph on $\Gamma$ whose edges are the classes of $g_1,\dots,g_s$. If $\Gamma$ is the direct sum of cyclic groups generated by $g_1,\dots,g_s$, of orders $n_1,\dots,n_s\ge3$, then this graph is $C_{n_1}\cp\dots\cp C_{n_s}$.
+
+\begin{lemma}[Walecki]\label{lem:walecki}
+If $n$ is even, then $K_n$ decomposes into $n/2$ Hamilton paths. If $n\ge3$ is odd, then $K_n$ decomposes into $(n-1)/2$ Hamilton cycles.
+\end{lemma}
+
+\begin{proof}
+Let $n$ be even and take the vertex set $\Z_n$. For $0\le i<n/2$ let $H_i$ be the path $i,\,i+1,\,i-1,\,i+2,\,i-2,\dots,i+n/2$. The sums of consecutive vertices are alternately $2i+1$ and $2i$, and $H_i$ consists of all $n-1$ pairs with one of these two sums. So the $H_i$ partition the pairs. The ends of $H_i$ are $i$ and $i+n/2$. For odd $n$ take these paths for $n-1$ and join a new vertex to both ends of each path.
+\end{proof}
+
+When a Hamilton cycle $H$ of $K_n$ is given, we number the vertices by $\Z_n$ along $H$; the edges of $H$ are then the class of $1$. We call this the \emph{coordinate} of $H$.
+
+\section{Grids of side seven, and automorphisms}\label{sec:seven}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.86cm,y=0.72cm,every node/.style={circle,draw,fill=white,inner sep=0pt,minimum size=14.5pt,font=\footnotesize}]
+\begin{scope}
+\foreach \i in {1,...,7} {\draw (1,-\i) -- (7,-\i) (\i,-1) -- (\i,-7);}
+\foreach \row [count=\i] in {{38,30,5,7,15,19,48},{23,35,28,14,34,17,13},{1,21,0,29,40,11,10},{39,4,36,3,9,42,12},{2,27,26,37,18,8,44},{33,22,31,24,46,20,45},{6,25,41,32,16,47,43}}
+  {\foreach \v [count=\j] in \row {\node at (\j,-\i) {\v};}}
+\end{scope}
+\begin{scope}[xshift=7.4cm]
+\foreach \i in {1,...,7} {\draw (1,-\i) -- (7,-\i) (\i,-1) -- (\i,-7);}
+\foreach \row [count=\i] in {{25,44,37,36,41,13,33},{11,21,42,40,20,5,8},{27,9,22,46,35,10,32},{12,39,47,2,45,29,31},{38,14,1,43,28,48,34},{15,26,17,3,7,30,24},{23,16,6,4,0,19,18}}
+  {\foreach \v [count=\j] in \row {\node at (\j,-\i) {\v};}}
+\end{scope}
+\end{tikzpicture}
+\caption{The base grids $A$ (left) and $B$ (right) of a grid design of order $7$. The label $7c+r$ stands for the point of class $c$ and residue $r$, $0\le c,r\le6$. The other $12$ grids arise by adding $1,\dots,6$ to all residues modulo $7$.}
+\label{fig:seven}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+Write the points as pairs $(c,r)$ with a class $c\in\{0,\dots,6\}$ and a residue $r\in\Z_7$. The translation $r\mapsto r+1$ has the odd order $7$ and fixes no point, so it fixes no edge, and the $1176$ edges of $K_{49}$ form $168$ orbits of length $7$. The orbit of $\{(c,r),(c',r')\}$, $c\le c'$, is given by $c$, $c'$ and $r'-r$, the last up to sign if $c=c'$. Each of the grids $A$ and $B$ of Figure~\ref{fig:seven} carries every label $0,\dots,48$ once, so it is a copy of $P_7\cp P_7$ that spans all points. The two grids have $84$ edges each, and a check of these $168$ edges shows that they lie in pairwise different orbits. So the $14$ translates of $A$ and $B$ contain each edge exactly once.
+\end{proof}
+
+The search that found $A$ and $B$ produced two further designs of the same kind; they are given in the supplementary material.
+
+\begin{proposition}\label{prop:three}
+The three grid designs of order $7$ in the supplementary material, the first of which is that of Theorem~\ref{thm:A}, are pairwise non-isomorphic. The automorphism group of each is the group of order $7$ generated by $r\mapsto r+1$.
+\end{proposition}
+
+\begin{proof}
+Let $D$ and $E$ be two of the designs, equal or not. Fix a grid $G$ of $D$. An isomorphism $D\to E$ maps $G$ onto one of the $14$ grids of $E$. A $7$-grid has $8$ automorphisms and spans all points, so there are at most $14\cdot8=112$ candidates, each a definite bijection of the points. We tested all of them by computer on the complete edge sets. For $D=E$ exactly the $7$ translations are isomorphisms, and for $D\ne E$ there is none.
+\end{proof}
+
+The symmetry of these designs is as large as possible.
+
+\begin{theorem}\label{thm:aut}
+Let $n\ge3$ be odd and let $D$ be a grid design of order $n$. Then $|\Aut(D)|$ is odd and divides $n(n+1)/4$, no automorphism other than the identity fixes a grid, and every automorphism other than the identity fixes at most one point. If $n=7$, then $\Aut(D)$ is trivial or cyclic of order $7$, and in the second case it has $7$ orbits of length $7$ on the points and $2$ orbits of length $7$ on the grids.
+\end{theorem}
+
+\begin{proof}
+First, no automorphism of an $n$-grid exchanges two adjacent cells. The grid is connected and bipartite, and its two colour classes have different sizes because $n^2$ is odd, so every automorphism preserves both classes.
+
+Suppose that $s\in\Aut(D)$ has order $2$, and let $u\ne s(u)=v$. The grid that contains the edge $uv$ is mapped to a grid that contains $uv$, hence to itself, and $s$ exchanges the adjacent cells $u$ and $v$ of it, a contradiction. By Cauchy's theorem $|\Aut(D)|$ is odd.
+
+A grid spans all points, so its stabiliser in $\Aut(D)$ embeds in its automorphism group, which has order $8$. The stabiliser has odd order, so it is trivial. Hence all orbits on the $n(n+1)/4$ grids have length $|\Aut(D)|$. An automorphism that fixes two points fixes the grid containing the edge between them, so it is the identity.
+
+If $n=7$, then the order is odd and divides $14$, so it is $1$ or $7$. The number of points fixed by an element of order $7$ is divisible by $7$ and at most $1$, so it is $0$. This gives the orbits.
+\end{proof}
+
+\begin{proposition}\label{prop:prime}
+Let $p\ge7$ be a prime with $p\equiv3\pmod4$, and let $D$ be a grid design of order $p$. Then either $|\Aut(D)|=p$ and only the identity fixes a point, or $|\Aut(D)|$ is an odd divisor of $(p+1)/4$.
+\end{proposition}
+
+\begin{proof}
+By Theorem~\ref{thm:aut} the order of $H=\Aut(D)$ is odd and divides $p(p+1)/4$. If $p\nmid|H|$, then $|H|$ divides $(p+1)/4$. Let $|H|=pa$ with $a\mid(p+1)/4$. The number of points fixed by an element $x$ of order $p$ is divisible by $p$ and at most $1$, so it is $0$. If $a=1$, the first case holds.
+
+Suppose that $a>1$ and let $y\in H$ have prime order $l\mid a$; then $l$ is odd and divides $p+1$. The number of Sylow $p$-subgroups is $1$ modulo $p$ and divides $a<p$, so $\langle x\rangle$ is normal in $H$. The automorphism group of $\langle x\rangle$ has order $p-1$, which is prime to $l$, so $y$ commutes with $x$. Since $p^2\equiv1\pmod l$, the number of points fixed by $y$ is $1$ modulo $l$, so $y$ fixes a point $P$. Then $y$ also fixes $xP\ne P$, a contradiction.
+\end{proof}
+
+For $p=11$, $19$ and $23$ the possible orders are $1,3,11$, then $1,5,19$, and $1,3,23$.
+
+\section{Tori of odd side}\label{sec:tori}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+We use induction on $k$. The case $k=0$ is Lemma~\ref{lem:walecki}. Let $d=2^k$ and $N=n^d$, and let $K_N$, with vertex set $V$, decompose into copies $G_1,\dots,G_t$ of $C_n^{\cp d}$, $t=(N-1)/(2d)$. On $V\times V$ take the graphs $G_i\cp G_i$ for $1\le i\le t$ and $G_i\times G_j$ for $1\le i,j\le t$. A pair of points that agree in one coordinate lies in exactly one $G_i\cp G_i$, namely the one for which $G_i$ contains the edge formed by the other coordinates. A pair $(a,b),(a',b')$ with $a\ne a'$ and $b\ne b'$ lies in exactly one $G_i\times G_j$, the one with $aa'\in E(G_i)$ and $bb'\in E(G_j)$. So these graphs partition the edges of $K_{N^2}$, and $G_i\cp G_i$ is a copy of $C_n^{\cp 2d}$.
+
+It remains to split $G_i\times G_j$ into $d$ copies of $C_n^{\cp2d}$. Let $e_1,\dots,e_d$ and $e_1',\dots,e_d'$ be the standard bases of two copies of $\Z_n^d$, and identify $G_i$ with $\Cay(\Z_n^d;e_1,\dots,e_d)$ and $G_j$ with $\Cay(\Z_n^d;e_1',\dots,e_d')$. Then $G_i\times G_j$ is the graph on $\Z_n^{2d}$ with the $2d^2$ classes $e_a+e_b'$ and $e_a-e_b'$, $1\le a,b\le d$. For $s\in\Z_d$ consider the $2d$ elements $e_a\pm e'_{a+s}$, $1\le a\le d$, with indices modulo $d$. They generate all $2e_a$ and $2e'_a$, and hence $\Z_n^{2d}$, because $2$ is a unit modulo $n$. So they form a basis, and their classes form a copy of $C_n^{\cp2d}$. The $d$ values of $s$ use every class once.
+
+The number of copies follows, since $C_n^{\cp d}$ has $dn^d$ edges.
+\end{proof}
+
+For $d=2$ the decomposition consists of the tori $H_i\cp H_i$ and $H_i\times H_j$, where $H_1,\dots,H_h$, $h=(n-1)/2$, are the Hamilton cycles of Lemma~\ref{lem:walecki}. For $n=15$ these are $7+49=56$ tori.
+
+\section{Grids whose side is a power of two}\label{sec:two}
+
+\subsection{Necessity and the basic block}\label{sec:block}
+
+The graph $P_n^{\cp d}$ has $dn^{d-1}(n-1)$ edges and $K_{n^d}$ has $n^d(n^d-1)/2$, so a decomposition of $K_{n^d}$ into copies of $P_n^{\cp d}$ has
+\[
+\frac{n(n^d-1)}{2d(n-1)}
+\]
+members, and the condition of Theorem~\ref{thm:C} is necessary. In the rest of the section $q=2^k$ with $k\ge2$.
+
+The edges of $K_{q^d}$ with vertex set $\F_q^d$ are sorted by the \emph{direction} of the difference of their ends, a one-dimensional subspace. The number of directions is $\sigma=(q^d-1)/(q-1)=1+q+\dots+q^{d-1}$, which is odd. For a set $A$ of directions let $L_A(q)$ be the graph of all edges with a direction in $A$. If $A$ consists of $d$ independent directions, then $L_A(q)$ is $K_q^{\cp d}$. By Lemma~\ref{lem:walecki}, $K_q$ is the union of Hamilton paths $H_1,\dots,H_{q/2}$, so $K_q^{\cp d}$ decomposes into the $q/2$ graphs $H_i^{\cp d}$. We call such a set $A$ a \emph{basis}. If the directions can be partitioned into bases, we are done.
+
+\subsection{Doubling}\label{sec:double}
+
+Let $C$ be a set of nonzero vectors of $\F_2^d$. Let $U$ be a vector space over $\F_2$ of dimension $k$, and $q=2^k$. On the $q^d$ points of $U\otimes\F_2^d$, an edge has \emph{class} $c\in C$ if the difference of its ends is $u\otimes c$ with $u\in U$, $u\ne0$. The nonzero vectors $u$ and $c$ are determined by $u\otimes c$. We identify $U$ with $\F_q$; then $U\otimes\F_2^d=\F_q^d$, and $C$ is a set of directions of $\F_q^d$, so $L_C(q)$ is the graph of the edges whose class is in $C$.
+
+In a copy of $P_q^{\cp d}$, the \emph{first} and the \emph{last facet} of an axis are the two sets of $q^{d-1}$ points in which the coordinate on this axis is smallest and largest. A \emph{good splitting} of $L_C(q)$ is a decomposition of $L_C(q)$ into copies of $P_q^{\cp d}$, together with a label in $C$ for each facet of each copy, such that
+\begin{enumerate}
+\item[(S)] the classes of the four edges of each unit square of each copy have sum $0$ in $\F_2^d$;
+\item[(F)] for each $c\in C$ the facets with label $c$ partition the points, and in each copy the labels of the $d$ first facets are linearly independent, and so are those of the $d$ last facets.
+\end{enumerate}
+
+\begin{lemma}\label{lem:double}
+If $L_C(q)$ has a good splitting, then $L_C(2q)$ has one.
+\end{lemma}
+
+\begin{proof}
+Let $W=\F_2^d$. The points for $2q$ are the pairs $(v,s)$ with $v\in U\otimes W$ and $s\in W$. Two points $(v,s)$ and $(v',s')$ are joined by an edge of class $c$ if either $v=v'$ and $s'=s+c$ (a \emph{fibre edge}), or $vv'$ is an edge of class $c$ of $L_C(q)$ and $s'-s\in\{0,c\}$ (a \emph{cross edge}). Let $G$ be a copy in the good splitting of $L_C(q)$. The unit squares generate the cycle space of $G$, so by (S) there is a function $g$ from the points to $W$ with $g(v)+g(v')=c$ for every edge $vv'$ of $G$ of class $c$. We replace $G$ by two graphs.
+
+The graph $G'$ consists of the $2^d$ \emph{sheets} $\{(v,s):v\in U\otimes W\}$, $s\in W$, each carrying the edges of $G$. For each axis, with $c$ the label of its first facet, the sheets $s$ and $s+c$ are joined by the fibre edges $(v,s)(v,s+c)$ for $v$ on this facet. Since the $d$ labels are independent, the sheets correspond to the vertices of a $d$-dimensional cube, and unfolding across the first facets shows that $G'$ is a copy of $P_{2q}^{\cp d}$: on each axis the layers of $G$ are passed in the order $q,\dots,1,1,\dots,q$. The graph $G''$ is built in the same way from the sheets $\{(v,s+g(v)):v\in U\otimes W\}$, $s\in W$, which are joined along the last facets by their labels.
+
+\emph{Every edge is used once.} Over an edge $vv'$ of class $c$, which lies in exactly one $G$, there are $2\cdot2^d$ cross edges. The graph $G'$ contains the $2^d$ of them with $s'=s$, and $G''$ those with $s'=s+c$. For a point $v$ and $c\in C$ there are $2^{d-1}$ fibre edges $(v,s)(v,s+c)$. By (F) the point $v$ lies on exactly one facet with label $c$, and this facet contributes all of them.
+
+\emph{Properties} (S) \emph{and} (F). A unit square inside a sheet has the classes of a unit square of $G$. A square across one join, or across the joins of two axes, has classes $c,c',c,c'$ in cyclic order. On each axis of $G'$ the two outer facets lie over the last facet $R$ of $G$, and together they are $R\times W$; we give both of them the label of $R$. Similarly the two outer facets of an axis of $G''$ together are the full preimage of the first facet of $G$ on this axis, and they get its label. Then $(v,s)$ lies on as many facets with label $c$ as $v$ does, that is, on one. The first facets of $G'$ have the labels of the last facets of $G$, which are independent; the same holds for the last facets of $G'$, and similarly for $G''$.
+\end{proof}
+
+\subsection{Grids in the plane}\label{sec:plane}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=0.85cm]
+\foreach \data/\s/\l/\t/\r/\b/\nm in {
+ {{{00,01,02,03},{10,11,12,13},{20,21,22,23},{30,31,32,33}}}/0/10/01/10/01/M_1,
+ {{{10,01,31,13},{12,03,33,11},{21,30,00,22},{23,32,02,20}}}/5.2/01/11/01/11/M_2,
+ {{{11,00,03,21},{31,20,23,01},{02,13,10,32},{22,33,30,12}}}/10.4/10/11/10/11/M_3}
+{\begin{scope}[xshift=\s cm]
+\foreach \i in {1,...,4} {\draw (1,-\i) -- (4,-\i) (\i,-1) -- (\i,-4);}
+\foreach \rows in \data {\foreach \row [count=\i] in \rows {\foreach \v [count=\j] in \row {\node[circle,draw,fill=white,inner sep=0pt,minimum size=15pt,font=\footnotesize] at (\j,-\i) {\v};}}}
+\node[font=\footnotesize\bfseries] at (0.3,-2.5) {\l};
+\node[font=\footnotesize\bfseries] at (2.5,-0.25) {\t};
+\node[font=\footnotesize\bfseries] at (4.7,-2.5) {\r};
+\node[font=\footnotesize\bfseries] at (2.5,-4.7) {\b};
+\node at (2.5,-5.4) {$\nm$};
+\end{scope}}
+\end{tikzpicture}
+\caption{A good splitting of $L_C(4)$ for $C=\{10,01,11\}$ into three $4$-grids. The point $xy$ stands for $x\otimes(1,0)+y\otimes(0,1)$, where $x,y\in\{0,1,2,3\}$ are read as binary vectors and added without carry. The bold labels belong to the four sides; the first facets are the left and the top side.}
+\label{fig:base}
+\end{figure}
+
+Let $d=2$ and $C=\{(1,0),(0,1),(1,1)\}$. An edge between the points $xy$ and $x'y'$ of Figure~\ref{fig:base} has class $(1,0)$ if $y=y'$, class $(0,1)$ if $x=x'$, and class $(1,1)$ if $x+x'=y+y'\neq0$. Each of the three grids in the figure carries the $16$ points once, their $72$ edges are the $72$ edges of $L_C(4)$, and (S) and (F) hold; this is a check of $48$ labels, $72$ edges, $27$ unit squares and $12$ sides. By Lemma~\ref{lem:double}, $L_C(q)$ has a good splitting for every $q=2^k\ge4$. The remaining $q-2$ directions of $\F_q^2$ are even in number and can be paired. Each pair is a basis, and Section~\ref{sec:block} applies. So a grid design of order $q$ exists for every $q=2^k\ge4$. It has $3q/4+\frac{q-2}2\cdot\frac q2=q(q+1)/4$ grids.
+
+\subsection{Special sets of directions}\label{sec:tensor}
+
+We construct good splittings in dimension $d=2^a$, $a\ge1$. Let $e_0,e_1,e_2$ be the three nonzero vectors of $\F_2^2$, so that $e_0+e_1+e_2=0$. Identify $\F_2^d$ with the $a$-fold tensor power of $\F_2^2$, and let $C_a$ be the set of the $3^a$ vectors
+\[
+e_J=e_{J_1}\otimes\dots\otimes e_{J_a},\qquad J=(J_1,\dots,J_a)\in\{0,1,2\}^a .
+\]
+
+\begin{proposition}\label{prop:tensor}
+For $a\ge1$ the graph $L_{C_a}(2^{a+1})$ has a good splitting into $3^a$ copies of $P_{2^{a+1}}^{\cp d}$, $d=2^a$.
+\end{proposition}
+
+\begin{proof}
+We use induction on $a$ and start with $a=0$, where $d=1$ and we allow $q=2$. Here $C_0=\{1\}$, and $L_{C_0}(2)$ is a single edge, that is, one copy of $P_2$. Its two facets are its two points; with the label $1$ for both, this is a good splitting.
+
+Let $a\ge0$, $d=2^a$, $q=2^{a+1}$, and let a good splitting of $L_{C_a}(q)$ into $3^a$ copies be given. From each copy $G$ we construct three copies $G_0,G_1,G_2$ for $L_{C_{a+1}}(2q)$. We use the terms of the proof of Lemma~\ref{lem:double}. With $W=\F_2^d$ and $W'=W\otimes\F_2^2$, the points for $2q$ are the pairs $(v,s)$, $v\in U\otimes W'$, $s\in W'$; and there is a function $g:U\otimes W\to W$ with $g(y)+g(y')=c$ for every edge $yy'$ of $G$ of class $c$. The indices of $e_0,e_1,e_2$ are read modulo $3$.
+
+\emph{The copies.} Since $e_{i+1},e_{i-1}$ is a basis of $\F_2^2$, every $v\in U\otimes W'$ has a unique form $v=y\otimes e_{i+1}+z\otimes e_{i-1}$ with $y,z\in U\otimes W$. The graph $G_i$ consists of the $2^{2d}$ sheets $\{(v,s+g(y)\otimes e_{i+1}):v\in U\otimes W'\}$, $s\in W'$, each carrying the edges of $G\cp G$ in the coordinates $(y,z)$. For each axis of $G$ we join the sheets
+\begin{itemize}
+\item along the first facet in $z$, with label $c$, by the fibre edges of class $c\otimes e_{i+1}$;
+\item along the last facet in $y$, with label $c$, by the fibre edges of class $c\otimes e_{i-1}$.
+\end{itemize}
+By (F) these $2d$ classes are linearly independent. So $G_i$ is a copy of $P_{2q}^{\cp2d}$, as in the proof of Lemma~\ref{lem:double}.
+
+\emph{Every edge is used once.} Consider the $2\cdot2^{2d}$ cross edges of class $c\otimes e_j$ over an edge $vv'$. In $G_{j+1}$ the ends $v,v'$ differ only in $z$, and in $G_{j-1}$ only in $y$. In either case the two values form an edge of class $c$ of $L_{C_a}(q)$, which lies in exactly one $G$. So the cross edges with $s'=s$ lie in one graph $G_{j+1}$, those with $s'=s+c\otimes e_j$ in one graph $G_{j-1}$, and none of them in a graph $G_j$.
+
+For the fibre edges let $\pi_j$ be the linear map from $U\otimes W'$ to $U\otimes W$ with $\pi_j(x\otimes e_j)=0$ and $\pi_j(x\otimes e_{j\pm1})=x$; it exists because $e_{j+1}+e_{j-1}=e_j$. The fibre edges of class $c\otimes e_j$ are used in $G_{j-1}$ along first facets in $z$ and in $G_{j+1}$ along last facets in $y$, and both times this coordinate of $v$ is $\pi_j(v)$. By (F) the point $\pi_j(v)$ lies on exactly one facet with label $c$. This facet is a first or a last one, and it contributes all $2^{2d-1}$ fibre edges of class $c\otimes e_j$ at $v$.
+
+\emph{Properties} (S) \emph{and} (F). A unit square inside a sheet on which only $y$ or only $z$ changes has the classes of a unit square of $G$, tensored with one $e_j$. In every other unit square opposite edges have the same class. On an axis of $G_i$ that is joined along a facet by a class $c\otimes e_j$, the two outer facets lie over the opposite facet of $G$, in the same coordinate $\pi_j(v)$, and together they contain all points over it. If $c'$ is its label, we give both of them the label $c'\otimes e_j$. As for the fibre edges, each point $(v,s)$ lies on exactly one facet with a given label. The labels of the $2d$ first facets of $G_i$ are the $c'\otimes e_{i+1}$ for the last facets of $G$ and the $c'\otimes e_{i-1}$ for the first facets of $G$, so they are independent; the last facets have the same labels.
+\end{proof}
+
+Lemma~\ref{lem:double} and Proposition~\ref{prop:tensor} show that $L_{C_a}(2^k)$ decomposes into $3^a2^{k-a-1}$ copies of $P_{2^k}^{\cp 2^a}$ for all $k\ge a+1$.
+
+\subsection{All dimensions}\label{sec:alld}
+
+We complete the proof of Theorem~\ref{thm:C}. Let $q=2^k$, $k\ge2$, and suppose that $2d$ divides $q\sigma$, $\sigma=1+q+\dots+q^{d-1}$. Write $d=2^ae$ with $e$ odd. Since $\sigma$ is odd, the condition says that $2^{a+1}$ divides $q$ and $e$ divides $\sigma$. If $d$ is a power of $2$, it says that $2d$ divides $q$.
+
+\emph{Odd $d$.} This case also follows from \cite[Theorem~3]{EPV}. Let $\omega$ generate the multiplicative group of $\F_{q^d}$. The directions of $\F_{q^d}$ over $\F_q$ are represented by $\omega^0,\dots,\omega^{\sigma-1}$. Since $\omega$ has degree $d$ over $\F_q$, any $d$ consecutive powers are independent. As $d$ divides $\sigma$, the directions can be partitioned into bases.
+
+\emph{Even $d$.} Now $a\ge1$ and $k\ge a+1$. Write $\F_q^d$ as a direct sum of $e$ subspaces of dimension $2^a$, and in each of them take a copy of the set $C_a$ of directions. The union of these sets, and each of its images under $\mathrm{GL}_d(q)$, is called a \emph{special set}. It has $3^ae$ members. If $A$ is a special set, then $L_A(q)$ is the Cartesian product of $e$ graphs isomorphic to $L_{C_a}(q)$. Each of them decomposes into $N=3^a2^{k-a-1}$ copies of $P_q^{\cp2^a}$. Taking the product of the $j$th copies in the $e$ factors, for $1\le j\le N$, we decompose $L_A(q)$ into copies of $P_q^{\cp d}$.
+
+Choose $h\in\{1,3,\dots,2^a-1\}$ with $h3^ae\equiv\sigma\pmod{2^a}$, and put $M=h3^ae$. Then $d=2^ae$ divides $\sigma-M$. We show that there are $h$ pairwise disjoint special sets, and that the $R=\sigma-M$ directions outside them can be partitioned into bases. This proves the theorem.
+
+\emph{Disjoint special sets.} If $a=1$, then $h=1$. Let $a\ge2$, and suppose that fewer than $h$ disjoint special sets have been chosen. Their union has fewer than $h3^ae$ members. Since $\mathrm{GL}_d(q)$ is transitive on directions, for a special set $A$ and a uniformly random $\gamma\in\mathrm{GL}_d(q)$ the expected number of members of $\gamma A$ in this union is less than $h(3^ae)^2/\sigma$. So a further disjoint special set exists if $h\,9^ae^2\le q^{d-1}$. This holds because $h<2^a$, $e\le2^{e-1}$ and $q\ge2^{a+1}$ give
+\[
+h\,9^ae^2<18^a4^{e-1}\le2^{(a+1)(2^a-1)+2(e-1)}\le2^{(a+1)(d-1)}\le q^{d-1};
+\]
+for the second step note that $18^2<2^9$, and that $18^a<2^{5a}<2^{7(a+1)}$ if $a\ge3$.
+
+\emph{The remaining directions.} By the theorem of Edmonds \cite[Theorem~1]{Edmonds}, a finite matroid can be partitioned into $b$ independent sets if and only if every subset $A$ has at most $b\cdot\mathrm{rank}(A)$ elements. We apply it with $b=R/d$ to the $R$ remaining directions; the independent sets are then bases. It suffices that every subspace of dimension $r$, $1\le r\le d$, contains at most $rR/d$ of them. This holds with equality for $r=d$. For $r<d$ the subspace contains at most $s_r=1+q+\dots+q^{r-1}$ directions, and $s_r/r$ is non-decreasing in $r$. So it suffices that $ds\le(d-1)R$ for $s=s_{d-1}$. As $\sigma=qs+1$, this is equivalent to
+\begin{equation}\label{eq:edm}
+s\,\bigl(q(d-1)-d\bigr)\ \ge\ (d-1)(M-1).
+\end{equation}
+
+If $d=2$, then $M=3$, $s=1$, and \eqref{eq:edm} reads $q-2\ge2$. Let $d>2$. As $q\ge4$, we have $q(d-1)-d\ge3d-4\ge d-1$, so it suffices that $M\le q^{d-2}$, because $q^{d-2}\le s$. If $a=1$, then $e\ge3$ and $M=3e\le4^{2e-2}$. If $a\ge2$, then $3^a\ge2^{a+1}$, and the bound for $h\,9^ae^2=3^aeM$ above gives $M<2^{(a+1)(d-1)}/3^a\le2^{(a+1)(d-2)}\le q^{d-2}$.
+\hfill$\square$
+
+\subsection{Odd order}\label{sec:oddq}
+
+The method does not extend directly to odd $q$. If $q\equiv3\pmod4$ is a prime power, then the $q+1$ directions of $\F_q^2$ can be grouped into sets of four, and four directions carry as many edges as $q$ grids. For odd $q$ the graph $K_q$ has no decomposition into Hamilton paths, but one could hope to use $q-1$ products of Hamilton paths and one further grid. This is impossible.
+
+\begin{proposition}\label{prop:four}
+Let $q$ be an odd prime power and let $X_1,\dots,X_4$ be four different directions of $\F_q^2$. The graph $K$ of all pairs of points whose difference has one of these directions does not decompose into $q-1$ grids of the form $(r,s)\mapsto h_rx+k_sy$ and one further copy of $P_q\cp P_q$. Here $x,y$ are direction vectors of two of the four directions, $h_1,\dots,h_q$ and $k_1,\dots,k_q$ are orderings of $\F_q$, and all of these can be chosen separately for each of the $q-1$ grids.
+\end{proposition}
+
+\begin{proof}
+Suppose that there is such a decomposition. For each $i$ let $x_i$ be a direction vector of $X_i$, and let $l_i$ be a linear functional with kernel $X_i$. For $i\ne j$ the pair $(l_i,l_j)$ is a bijection $\F_q^2\to\F_q^2$.
+
+A product grid with the directions $X_i,X_j$ has $q(q-1)$ edges of each of the two directions, and $K$ has $q^2(q-1)/2$ edges of each direction. So each direction is used by at most $q/2$, hence by at most $(q-1)/2$, product grids. The $q-1$ product grids have $2(q-1)$ directions in total, so each of the four directions is used exactly $(q-1)/2$ times.
+
+In a product grid the point $v=h_rx_i+k_sx_j$ has degree $4$, minus $1$ if $h_r$ is an end of its ordering, minus $1$ if $k_s$ is an end of its ordering. Here $h_r$ is a function of $l_j(v)$ and $k_s$ is a function of $l_i(v)$. The \emph{defect} of a point in a grid is $4$ minus its degree. So a product grid with the directions $X_i,X_j$ contributes to the defect a function of $l_i(v)$ and a function of $l_j(v)$, and the values of each on $\F_q$ add up to $2$, one for each end of the ordering. Let $g_i$ be the sum of the functions of $l_i(v)$ over the $(q-1)/2$ product grids that use $X_i$; its values add up to $q-1$. Every point has degree $4(q-1)$ in $K$, so its degree in the last grid $M$ is $\sum_ig_i(l_i(v))$. With $f_i=1-g_i$,
+\[
+4-\deg_M(v)=f_1(l_1(v))+f_2(l_2(v))+f_3(l_3(v))+f_4(l_4(v)),\qquad \sum_{t\in\F_q}f_i(t)=1 .
+\]
+We add up the squares over all $v$. In a $q$-grid the left side is $2$ at four points, $1$ at $4(q-2)$ points and $0$ elsewhere, which gives $4q+8$. On the right, each of the $12$ mixed terms gives $\sum_{t,t'}f_i(t)f_j(t')=1$, and each square gives a multiple of $q$. Hence $4q+8\equiv12\pmod q$, so $q$ divides $4$, a contradiction.
+\end{proof}
+
+\section{Grids whose side is divisible by four}\label{sec:twelve}
+
+Let $n=4m$, $q=n-1$ and $h=n/2$. Put $V_1=\Z_q\cup\{\infty\}$ and $V_2=\Z_4\times\Z_m$, two sets of size $n$, and write the points of $V_1\times V_2$ as $(a,s,t)$. With $\infty+k=-\infty=\infty$, consider the maps
+\[
+g_{k,z,w}(a,s,t)=\bigl((-1)^za+k,\ s+z,\ t+w\bigr),\qquad k\in\Z_q,\ z\in\Z_4,\ w\in\Z_m .
+\]
+They form a group $\Gamma$ of order $4mq=n(n-1)$. Let $\psi=g_{0,1,0}$, so $\psi(a,s,t)=(-a,s+1,t)$; it has order $4$. The $n(n-1)/4$ maps $g_{k,0,w}$ form a transversal of the left cosets of $\langle\psi\rangle$, since $g_{k,z,w}=g_{k,0,w}\psi^z$.
+
+We index the cells of an $n$-grid by $(x,y)$, $0\le x,y<n$, with $x$ the row and $y$ the column. The rotation $\delta(x,y)=(y,n-1-x)$ has order $4$. The \emph{representative edges} are the $2h(h-1)$ edges inside the top left quarter $\{x,y<h\}$ and the $h$ edges between the cells $(x,h-1)$ and $(x,h)$, $x<h$. Their number is $n(n-1)/2$.
+
+\begin{proposition}\label{prop:quarter}
+Let $L$ be a bijection from the cells to $V_1\times V_2$ with $L(\delta c)=\psi(L(c))$ for every cell $c$, and let $B$ be the grid on $V_1\times V_2$ defined by $L$. Suppose that the ends of every edge of $B$ differ in the $V_1$-coordinate and in the $V_2$-coordinate, and that the representative edges lie in pairwise different orbits of $\Gamma$. Then a grid design of order $n$ exists. It consists of the $n(n-1)/4$ grids $g_{k,0,w}(B)$ and of the $n/2$ grids $H_i\cp H_i$, where the $H_i$ are the Hamilton paths of Lemma~\ref{lem:walecki}, taken on $V_1$ in the first factor and on $V_2$ in the second.
+\end{proposition}
+
+\begin{proof}
+The grids $H_i\cp H_i$ contain every edge whose ends agree in one coordinate exactly once. The other edges form the direct product $\Delta=K_n\times K_n$ on $V_1\times V_2$, and we show that the grids $g_{k,0,w}(B)$ decompose it.
+
+\emph{Every edge of $\Delta$ has a trivial stabiliser in $\Gamma$.} Let $g=g_{k,z,w}$ fix the edge $PQ$ of $\Delta$, and let $a\ne a'$ be the first coordinates of $P$ and $Q$. If $g$ fixes $P$ and $Q$, then $z=0$ and $w=0$, since otherwise $g$ moves every $V_2$-coordinate. One of $a,a'$ is finite and is fixed by $a\mapsto a+k$, so $k=0$. If $g$ exchanges $P$ and $Q$, then $g^2$ fixes both, so $g^2=1$. Hence $2z=0$ in $\Z_4$, $(-1)^z=1$ and $2k=0$, so $k=0$ because $q$ is odd. Then $g$ fixes $a$, a contradiction.
+
+\emph{Conclusion.} The $n(n-1)/4$ grids $g_{k,0,w}(B)$ have $n^2(n-1)^2/2$ edges in total, as many as $\Delta$. So it suffices that no two of them have a common edge. Let $ge=g'e'$, where $g$ and $g'$ are two of the maps $g_{k,0,w}$ and $e,e'$ are edges of $B$. The rotation $\delta$ permutes the four quarters cyclically, so every edge of $B$ is mapped to a representative edge by a power of $\delta$, which acts on $B$ as a power of $\psi\in\Gamma$. As $e$ and $e'$ lie in one $\Gamma$-orbit, they have the same representative, so $e'=\psi^ie$ for some $i$. Then $g^{-1}g'\psi^i$ fixes $e$, so $g'=g\psi^{-i}$. Hence $g$ and $g'$ lie in the same left coset of $\langle\psi\rangle$, and $g=g'$.
+\end{proof}
+
+The labelling $L$ is determined by its values on the top left quarter. The orbit $\{P,\psi P,\psi^2P,\psi^3P\}$ of a point contains exactly one point with $s=0$. So $L$ is a bijection exactly if the points $\psi^{-s}(a,s,t)$, for the labels $(a,s,t)$ of the quarter, are the $n^2/4$ points with second coordinate $0$. The orbit of an edge $PQ$ of $\Delta$ is easily read off. If $P=(a,s,t)$ and $Q=(a',s',t')$ with finite $a,a'$, it is given by the triple
+\[
+\bigl((-1)^s(a'-a),\ s'-s,\ t'-t\bigr),
+\]
+where the triples of $PQ$ and $QP$ are identified. If $a=\infty$, it is given by the pair $(s'-s,t'-t)$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.35cm,y=0.85cm]
+\foreach \i in {1,...,6} {\draw (1,-\i) -- (6,-\i) (\i,-1) -- (\i,-6);}
+\foreach \i in {1,...,6} {\draw[dashed] (6,-\i) -- (7.2,-\i);}
+\foreach \row [count=\i] in {
+{{7,2,2},{\infty,0,2},{1,0,0},{3,2,1},{8,3,0},{4,3,1}},
+{{9,0,1},{6,1,1},{9,3,1},{7,3,2},{1,1,2},{0,0,0}},
+{{3,0,2},{5,3,2},{0,2,2},{6,0,0},{2,3,2},{1,2,2}},
+{{10,1,1},{2,2,2},{7,0,0},{8,0,2},{0,0,1},{\infty,3,0}},
+{{4,0,0},{10,0,1},{2,1,0},{\infty,1,1},{3,3,0},{10,0,0}},
+{{6,3,2},{9,1,0},{4,2,1},{8,0,1},{5,0,0},{6,0,1}}}
+ {\foreach \v [count=\j] in \row {\node[draw,rounded corners=2pt,fill=white,inner sep=2pt,font=\footnotesize,minimum width=1.02cm] at (\j,-\i) {$\v$};}}
+\foreach \row [count=\i] in {{5,0,2},{2,2,0},{7,3,1},{3,1,1},{6,1,0},{5,1,1}}
+ {\foreach \w [count=\c] in {\row} {\ifnum\c=1 \node[draw,densely dotted,rounded corners=2pt,fill=white,inner sep=2pt,font=\footnotesize,minimum width=1.02cm] at (7.4,-\i) {$\row$};\fi}}
+\end{tikzpicture}
+\caption{The top left quarter of the base grid $B$ for $n=12$: the labels $(a,s,t)\in(\Z_{11}\cup\{\infty\})\times\Z_4\times\Z_3$ of the cells $(x,y)$, $0\le x,y\le5$. The dotted column shows the labels $\psi(L(5,x))$ of the neighbouring cells $(x,6)$. The $60$ solid and $6$ dashed edges are the representative edges.}
+\label{fig:twelve}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+Let $n=12$, so $q=11$ and $m=3$. The $36$ labels of Figure~\ref{fig:twelve} define a labelling $L$ with $L(\delta c)=\psi(L(c))$. It is a bijection, and its $66$ representative edges join points that differ in both coordinates and lie in $66$ different orbits; both statements are finite checks. As $\psi$ changes neither property, all edges of $B$ have ends that differ in both coordinates. Proposition~\ref{prop:quarter} gives a design with $33+6=39$ grids.
+\end{proof}
+
+The hypothesis of Proposition~\ref{prop:quarter} can also be satisfied for $n=4$ and $n=8$. For $n=4$ a complete search shows that $16$ of the $4!\cdot4^4=6144$ possible labellings of the quarter satisfy it. The map $\psi$, which rotates $B$, is a symmetry of the part of the design inside $K_n\times K_n$, since $\psi g_{k,0,w}(B)=g_{-k,0,w}\psi(B)=g_{-k,0,w}(B)$; it need not extend to an automorphism of the design.
+
+\section{Rectangular tori}\label{sec:rect}
+
+If an $(m,n)$-torus design exists, then $mn\equiv1\pmod4$, and in particular $m$ and $n$ are odd.
+
+\subsection{Splitting unions of classes}\label{sec:walks}
+
+\begin{lemma}\label{lem:walk}
+Let $\tau,\xi,\eta\ge3$ be odd and let $\Gamma=\langle t\rangle\oplus\langle x\rangle\oplus\langle y\rangle$, where $t,x,y$ have orders $\tau,\xi,\eta$. For $1\le l\le c$ let $\alpha_l:\Z_\xi\to\Z_\tau$ and $\beta_l:\Z_\eta\to\Z_\tau$ be such that
+\begin{enumerate}
+\item[(i)] $\sum_{j\in\Z_\xi}\alpha_l(j)$ is a unit in $\Z_\tau$ for every $l$;
+\item[(ii)] $\sum_{j\in\Z_\eta}\beta_l(j)=0$ for every $l$;
+\item[(iii)] for every $j\in\Z_\xi$ the values $\alpha_1(j),\dots,\alpha_c(j)$ are different and form a set $A$ that does not depend on $j$; likewise $\beta_1(j),\dots,\beta_c(j)$ are different and form a fixed set $B$.
+\end{enumerate}
+Then the graph on $\Gamma$ with the classes $x+\alpha t$, $\alpha\in A$, and $y+\beta t$, $\beta\in B$, decomposes into $c$ copies of $C_{\tau\xi}\cp C_\eta$. Similarly, $\Cay(\langle t\rangle\oplus\langle x\rangle;\,x+\alpha t\ (\alpha\in A))$ decomposes into $c$ Hamilton cycles.
+\end{lemma}
+
+\begin{proof}
+For $X\in\Z_{\tau\xi}$ and $Y\in\Z_\eta$ let
+\[
+\varphi_l(X,Y)=Xx+Yy+\Bigl(\sum_{0\le j<X}\alpha_l(j)+\sum_{0\le j<Y}\beta_l(j)\Bigr)t .
+\]
+Here $X$ and $Y$ are represented by nonnegative integers, and the arguments of $\alpha_l$ and $\beta_l$ are read modulo $\xi$ and $\eta$. This is well defined: by (ii) the second sum is unchanged if $Y$ grows by $\eta$, and if $X$ grows by $\xi$, then the first sum grows by a unit $u_l$, so it is unchanged if $X$ grows by $\tau\xi$. The $x$- and $y$-coordinates of $\varphi_l(X,Y)$ determine $X$ modulo $\xi$ and $Y$, and then the $t$-coordinate determines $X$ because $u_l$ is a unit. So $\varphi_l$ is a bijection, and it defines a copy of $C_{\tau\xi}\cp C_\eta$ on $\Gamma$. For given $X$ modulo $\xi$ and $Y$, the points $\varphi_l(X,Y)$ are all points with these $x$- and $y$-coordinates. So copy $l$ contains exactly those edges $\{P,P+x+\alpha t\}$ for which $\alpha=\alpha_l(j)$, $j$ the $x$-coordinate of $P$, and exactly those edges $\{P,P+y+\beta t\}$ for which $\beta=\beta_l(j)$, $j$ the $y$-coordinate of $P$. By (iii) the copies are edge-disjoint and cover all classes. The last statement follows in the same way without the summand $\langle y\rangle$.
+\end{proof}
+
+We write the functions $\alpha_1,\dots,\alpha_c$ as the rows of an array with $c$ rows. The following arrays exist for every odd $\ell\ge3$.
+\begin{itemize}
+\item $U(\ell)$: a $3\times\ell$ array in which each column is a permutation of $0,1,-1$ and the row sums are $1,1,-2$. Its columns are $(1,0,-1)$, $(1,0,-1)$, $(-1,1,0)$, followed by $(\ell-3)/2$ pairs $(0,1,-1),(0,-1,1)$.
+\item $O(\ell)$: a $3\times\ell$ array in which each column is a permutation of $0,1,-1$ and all row sums are $0$. Its columns are $(0,1,-1)$, $(1,-1,0)$, $(-1,0,1)$, followed by the same pairs.
+\item $\pm S(\ell,\sigma)$, for odd $\sigma$ with $|\sigma|\le \ell$: a $2\times\ell$ array whose rows are a sequence of signs $\pm1$ with sum $\sigma$ and the negative of this sequence.
+\end{itemize}
+The numbers $1,-1,-2$ are units modulo every odd number.
+
+\subsection{Lifting}
+
+\begin{proposition}\label{prop:lift}
+If an $(m,n)$-torus design exists, then an $(mr,nr)$-torus design exists for every odd $r\ge3$.
+\end{proposition}
+
+\begin{proof}
+Let $T_1,\dots,T_\mu$ be the tori of an $(m,n)$-torus design, where $T_i$ is identified with $\Cay(\Z_m\times\Z_n;e_1,e_2)$. Let $R_1,\dots,R_\nu$ be the tori of an $(r,r)$-torus design (Theorem~\ref{thm:B}), with $R_j$ identified with $\Cay(\Z_r^2;f_1,f_2)$. As in Section~\ref{sec:tori}, the edges on $V(K_{mn})\times V(K_{r^2})$ are partitioned into the copies of the $T_i$ at a fixed second coordinate, the copies of the $R_j$ at a fixed first coordinate, and the graphs $T_i\times R_j$. In the coordinates $\Z_m\times\Z_n\times\Z_r\times\Z_r$ of the pair $(i,j)$, the graph $T_i\times R_j$ has the eight classes $e_a\pm f_b$, $a,b\in\{1,2\}$. We split them into two halves of two parts each,
+\[
+\{e_1\pm f_1\}\cup\{e_2\pm f_2\}\qquad\text{and}\qquad\{e_1\pm f_2\}\cup\{e_2\pm f_1\}.
+\]
+To the parts of the first half we add the classes $e_1$ and $e_2$, respectively, if $j=1$. To the parts of the second half we add $f_2$ and $f_1$, respectively, if $i=1$. All edges are now assigned once.
+
+In each half the two parts live in complementary subgroups $\Pi_1\cong\Z_m\times\Z_r$ and $\Pi_2\cong\Z_n\times\Z_r$. Each part has the classes $e\pm f$, or $f,e\pm f$, or $e,e\pm f$, where $e$ and $f$ generate the two factors. Such a part decomposes into Hamilton cycles of its plane by the last statement of Lemma~\ref{lem:walk}: for $e\pm f$ and $f,e\pm f$ take $t=e$, $x=f$ and the arrays $\pm S(r,1)$ and $U(r)$, and for $e,e\pm f$ exchange the roles of $e$ and $f$. The two parts of a half give the same number $c\in\{2,3\}$ of cycles, $A_1,\dots,A_c$ of length $mr$ in $\Pi_1$ and $B_1,\dots,B_c$ of length $nr$ in $\Pi_2$. The graphs $A_l\cp B_l$, $1\le l\le c$, are $(mr,nr)$-tori and decompose the half.
+\end{proof}
+
+\subsection{Small designs}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}ll@{}}
+$(3,7)$, $\pi=5$ &
+\begin{tabular}[t]{*{7}{r}}
+20&0&1&5&4&10&12\\ 8&15&17&14&7&2&9\\ 16&3&13&19&18&11&6
+\end{tabular}\\[30pt]
+$(3,11)$, $\pi=16$ &
+\begin{tabular}[t]{*{11}{r}}
+32&31&17&1&8&29&21&0&9&25&23\\ 12&18&6&7&22&5&2&20&11&24&19\\ 4&27&16&3&28&10&13&30&15&14&26
+\end{tabular}\\[30pt]
+$(3,15)$, $\pi=22$ &
+\begin{tabular}[t]{*{15}{r}}
+44&24&14&30&7&27&23&29&40&34&38&18&41&3&35\\ 13&10&32&19&22&42&37&20&28&25&4&5&12&17&11\\ 2&0&6&1&16&15&36&39&9&26&31&33&8&43&21
+\end{tabular}\\[30pt]
+$(5,9)$, $\pi=22$ &
+\begin{tabular}[t]{*{9}{r}}
+44&19&24&39&30&41&28&35&8\\ 33&25&17&37&31&16&38&12&29\\ 15&13&3&18&34&10&43&11&20\\ 4&9&0&32&21&23&7&14&2\\ 22&40&1&27&5&42&26&6&36
+\end{tabular}
+\end{tabular}
+\caption{Base tori of four designs. The points are $0,\dots,mn-1$, and rows and columns are read cyclically. The point $mn-1$ is fixed, and a point $\pi c+r$ with $0\le r<\pi$ is mapped to $\pi c+(r+1\bmod\pi)$. The images of the base torus under the powers of this permutation with exponents $0,1,\dots,(mn-5)/4$ form the design.}
+\label{tab:small}
+\end{table}
+
+\begin{proposition}\label{prop:small}
+There are $(3,7)$-, $(3,11)$-, $(3,15)$- and $(5,9)$-torus designs. Consequently, every pair $m,n\ge3$ with $mn\equiv1\pmod4$ and $mn\le49$ has an $(m,n)$-torus design, and $(3r,7r)$-, $(3r,11r)$-, $(3r,15r)$- and $(5r,9r)$-torus designs exist for every odd $r\ge1$.
+\end{proposition}
+
+\begin{proof}
+The designs are given in Table~\ref{tab:small}; that each torus carries every point once and that the tori of each design cover every edge once is a finite check. Up to order, the pairs with $mn\equiv1\pmod4$ and $mn\le49$ are these four and $(3,3)$, $(5,5)$, $(7,7)$, which are covered by Theorem~\ref{thm:B}. The last statement follows from Proposition~\ref{prop:lift}.
+\end{proof}
+
+\subsection{Quotient at most the shorter side}
+
+\begin{proposition}\label{prop:quot}
+Let $k\equiv1\pmod4$ and let $r$ be odd with $5\le k\le r$. Then an $(r,kr)$-torus design exists.
+\end{proposition}
+
+\begin{proof}
+If $r=5$, then $k=5$, and a $(5,25)$-torus design with $31$ tori was found by computer; it is part of the supplementary material. Let $r\ge7$, and put $s=(k-1)/2$ and $h=(r-1)/2$. Then $s$ is even, $s\le h$ and $h\ge3$.
+
+\emph{Classes.} The points are $V(K_k)\times V(K_r)\times V(K_r)$. Let $E_0,\dots,E_{s-1}$ be a decomposition of $K_k$ into Hamilton cycles, and $H_0,\dots,H_{h-1}$ one of $K_r$. We denote by $e_i$, $x_a$, $y_b$ a step along $E_i$ in the first, $H_a$ in the second and $H_b$ in the third coordinate. For each triple $(i,a,b)$ the coordinates of $E_i$, $H_a$, $H_b$ identify the points with $\Z_k\oplus\Z_r\oplus\Z_r$, and the elements $e_i,x_a,y_b$ generate the summands. Every edge lies in exactly one of the following classes, where $0\le i<s$ and $0\le a,b<h$:
+\begin{itemize}
+\item the pure classes $e_i$, $x_a$, $y_b$ and $x_a\pm y_b$; we call $\{x_a+y_b,x_a-y_b\}$ the \emph{frame} $(a,b)$;
+\item the mixed classes $e_i\pm x_a$, $e_i\pm y_b$, $e_i\pm(x_a+y_b)$ and $e_i\pm(x_a-y_b)$.
+\end{itemize}
+
+\emph{Blocks.} Let $e=e_i$, and let $(g_1,g_2)$ be $(x_a,y_b)$, $(y_b,x_a)$ or $(x_a+y_b,x_a-y_b)$. In each case $g_1,g_2$ generate the last two summands independently, as the determinant in the third case is $-2$. By Lemma~\ref{lem:walk}, each of the following sets of classes decomposes into $(r,kr)$-tori:
+\begin{align*}
+B_2&=\{e\pm g_1;\ e\pm g_2\}, & t&=e,\ x=g_1,\ y=g_2, & \alpha&=\pm S(r,1),\ \beta=\pm S(r,k);\\
+B_3&=\{g_1,e\pm g_1;\ g_2,e\pm g_2\}, & t&=e,\ x=g_1,\ y=g_2, & \alpha&=U(r),\ \beta=O(r);\\
+D_2&=\{e\pm g_1;\ g_2\pm g_1\}, & t&=g_1,\ x=e,\ y=g_2, & \alpha&=\pm S(k,1),\ \beta=\pm S(r,r);\\
+D_3&=\{e,e\pm g_1;\ g_2,g_2\pm g_1\}, & t&=g_1,\ x=e,\ y=g_2, & \alpha&=U(k),\ \beta=O(r).
+\end{align*}
+Here $S(r,k)$ exists because $k\le r$. The sums of its rows are $\pm k\equiv0$ modulo the order $k$ of $e$, and the rows of $\pm S(r,r)$ have sums $\pm r\equiv0$ modulo the order $r$ of $g_1$.
+
+\emph{Assignment.} We assign all classes to blocks in four steps.
+
+(1) Each $e_i$ gets one block $D_3$ and one block $D_2$. For $i<s/2$ take $D_3$ with $(g_1,g_2)=(x_i,y_{i+1})$ and $D_2$ with $(g_1,g_2)=(y_i,x_i)$. These blocks use $e_i$, $y_{i+1}$, the frames $(i,i+1)$ and $(i,i)$, and the mixed classes $e_i\pm x_i$ and $e_i\pm y_i$. For $s/2\le i<s$ choose $a_i\ne i$ with $s/2\le a_i<h$, which is possible because $h-s/2\ge2$. Take $D_3$ with $(g_1,g_2)=(y_i,x_i)$ and $D_2$ with $(g_1,g_2)=(x_{a_i},y_i)$. These blocks use $e_i$, $x_i$, the frames $(i,i)$ and $(a_i,i)$, and the classes $e_i\pm y_i$ and $e_i\pm x_{a_i}$. All these frames are different: if $i<s/2$, the first index is $i$, and otherwise the first index is at least $s/2$ and the second is $i$.
+
+(2) The unused classes $x_a$ and $y_b$ are those with $a\in A$ and $b\in B$, where $A=\{0,\dots,h-1\}\setminus\{s/2,\dots,s-1\}$ and $B=\{0,\dots,h-1\}\setminus\{1,\dots,s/2\}$. Match $A$ with $B$ so that $a=0$ is matched with $b=0$, and put each matched pair into a block $B_3$ with $(g_1,g_2)=(x_a,y_b)$, where $e=e_{s/2}$ for the pair $(0,0)$ and $e=e_0$ for all others. The classes $e\pm x_a$ and $e\pm y_b$ are then unused: step (1) uses $e_0\pm x_0$, $e_0\pm y_0$, and for $i=s/2$ the classes $e_i\pm x_{a_i}$ and $e_i\pm y_i$ with $a_i,i>0$.
+
+(3) For each $i$, step (1) uses the classes $e_i\pm x_a$ for one $a$ and $e_i\pm y_b$ for one $b$, and each block of step (2) with $e=e_i$ does the same. So the unused classes $e_i\pm x_a$ and $e_i\pm y_b$ can be matched and put into blocks $B_2$ with $(g_1,g_2)=(x_a,y_b)$.
+
+(4) For each $i$ and each frame $(a,b)$ let $(g_1,g_2)=(x_a+y_b,x_a-y_b)$. If $i=0$ and the frame was not used in step (1), use a block $B_3$, which contains the two pure classes of the frame. Otherwise use a block $B_2$.
+
+Every class is now used exactly once.
+\end{proof}
+
+\subsection{Prime quotient}
+
+\begin{proposition}\label{prop:primeq}
+Let $m\ge3$ be odd and let $p\equiv1\pmod4$ be a prime with $(m,p)\ne(3,17)$. Then an $(m,mp)$-torus design exists.
+\end{proposition}
+
+If $p\le m$, this is Proposition~\ref{prop:quot} with $k=p$ and $r=m$. If $p=5>m$, then $m=3$ and Proposition~\ref{prop:small} applies. For the rest of the proof let $p=4q+1\ge13$ and $m<p$, so $q\ge3$, and $p$ divides neither $m$ nor $m-1$.
+
+An \emph{$m$-array} on a finite set $R\subset\Z_p$ is an $|R|\times m$ array in which every column is a permutation of $R$. It is a \emph{zero array} if all row sums are $0$, and a \emph{unit array} if all row sums are nonzero. We use the following facts.
+\begin{enumerate}
+\item[(a)] A zero array on $R=-R$ can be extended by two columns: append $s,-s$ to the row with first entry $s$.
+\item[(b)] If $G$ is a subgroup of $\Z_p^*$, $r_1,\dots,r_m\in G$ have sum $0$ and $c\ne0$, then the rows $(cgr_1,\dots,cgr_m)$, $g\in G$, form a zero $m$-array on $cG$.
+\item[(c)] The rows $u\cdot(1,1,-2,1,-1,\dots,1,-1)$, $u\in\Z_p$, form a zero $m$-array on $\Z_p$.
+\item[(d)] Every $R\subset\Z_p$ with $R\neq\{0\}$ has a unit $m$-array. The constant row $(c,\dots,c)$, $c\ne0$, has sum $mc\ne0$. If $0\in R$, choose a nonzero $c\in R$ and use the rows $(c,0,\dots,0)$ and $(0,c,\dots,c)$, with sums $c$ and $(m-1)c$, for these two elements.
+\end{enumerate}
+
+\begin{lemma}\label{lem:sets}
+Let $p=4q+1\ge13$ be a prime and let $3\le m<p$ be odd, $(m,p)\ne(3,17)$. There are sets $S,X,X'\subset\Z_p$ with $|S|=2q$, $|X|=q+1$, $|X'|=q$ and $S\cap X=S\cap X'=\emptyset$, each of which has a zero $m$-array.
+\end{lemma}
+
+\begin{proof}
+Let $H$ be the group of nonzero fourth powers, $|H|=q$.
+
+\emph{Main case: some $m$ elements of $H$ have sum $0$.} Let $S$ be the set of nonzero squares. As $9+16-25=0$ and $-1$ is a square, (b) and (a) give a zero $m$-array on $S$. For a non-square $v$ let $X'=vH$ and $X=vH\cup\{0\}$. By (b) the set $X'$ has a zero $m$-array, and the row $(0,\dots,0)$ extends it to $X$.
+
+\emph{The main case holds for $p\ge97$.} Let $M_k$ be the number of $k$-tuples in $H$ with sum $0$, and let $\eta(j)=\sum_{x\in H}\zeta^{jx}$ with $\zeta=e^{2\pi i/p}$. For $j\neq0$, $\eta(j)$ is a quarter of a sum of four Gauss sums, for the characters of order dividing $4$. The trivial character contributes $-1$ and each of the others a number of modulus $\sqrt p$, so $|\eta(j)|\le\Theta:=(3\sqrt p+1)/4$. Further $\sum_{j\ne0}|\eta(j)|^2=pq-q^2=q(3q+1)$. Hence
+\[
+pM_k=\sum_{j\in\Z_p}\eta(j)^k\ \ge\ q^k-\Theta^{k-2}q(3q+1),
+\]
+and $M_k>0$ if $q^{k-1}>\Theta^{k-2}(3q+1)$. For $k=3$ the condition is $q^2/(3q+1)>\Theta$. For $p=97$ the two sides are $576/73>7.8$ and $\Theta<7.7$. If $p$ grows by $4$, then the left side grows by more than $0.33$ and $\Theta$ by less than $0.16$. So the condition holds for $k=3$ and all $p\ge97$. As it implies $q>\Theta$, it passes from $k$ to $k+1$.
+
+\emph{Primes $p\le89$.} Table~\ref{tab:fourth} lists elements of $H$ with sum $0$. For $p=13$ every odd $m\ge3$ except $7$ is a sum of numbers $3$ and $5$, and $m=7$ is in the table. For the other primes every odd $m\ge5$ is $5$ or $7$ plus a multiple of $4$, and $7=3+4$. So the main case holds unless $m=3$ and $p\in\{17,29,41\}$; for these three pairs it fails.
+
+\emph{The pairs $(3,29)$ and $(3,41)$.} We write $\pm\{\dots\}$ for a set together with its negatives. A set $\pm\{a,b,a+b\}$ with six elements has a zero $3$-array, formed by the cyclic shifts of $(a,b,-a-b)$ and their negatives. The set $\pm\{1,2,3,4\}$ has one with the rows $(1,-4,3)$, $(2,-3,1)$, $(3,1,-4)$, $(4,-2,-2)$ and their negatives. The set $\pm\{1,2,3,4,5\}$ has one with the rows
+\[
+\begin{gathered}
+(-5,1,4),\ (-4,-1,5),\ (-3,2,1),\ (-2,4,-2),\ (-1,5,-4),\\
+(1,-4,3),\ (2,3,-5),\ (3,-5,2),\ (4,-3,-1),\ (5,-2,-3).
+\end{gathered}
+\]
+Multiples and disjoint unions of such sets, and the set $\{0\}$, also have zero arrays. For $p=29$, $q=7$, take
+\[
+S=\pm\{1,2,3,4\}\cup\pm\{6,7,13\},\quad X=\pm5\cdot\{1,2,3,4\}=\pm\{5,10,14,9\},\quad X'=\{0\}\cup\pm\{5,9,14\}.
+\]
+For $p=41$, $q=10$, take
+\[
+S=\pm\{1,2,3,4\}\cup\pm\{5,8,13\}\cup\pm\{7,9,16\},\quad X'=\pm6\cdot\{1,2,3,4,5\}=\pm\{6,12,18,17,11\},
+\]
+and $X=X'\cup\{0\}$.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}rllll@{}}
+$p$ & $3$ summands & $4$ summands & $5$ summands & $7$ summands\\\hline
+13 & $1,3,9$ & & $1,1,1,1,9$ & $1,1,1,1,3,3,3$\\
+17 & & $1,1,16,16$ & $1,1,1,1,13$ & $1,1,1,1,1,13,16$\\
+29 & & $1,1,7,20$ & $1,1,1,1,25$ & $1,1,1,1,1,1,23$\\
+37 & $1,10,26$ & $1,1,1,34$ & $1,1,1,1,33$ &\\
+41 & & $1,1,16,23$ & $1,1,1,1,37$ & $1,1,1,1,1,18,18$\\
+53 & $1,10,42$ & $1,1,15,36$ & $1,1,1,1,49$ &\\
+61 & $1,13,47$ & $1,1,1,58$ & $1,1,1,1,57$ &\\
+73 & $1,1,71$ & $1,1,2,69$ & $1,1,1,1,69$ &\\
+89 & $1,1,87$ & $1,1,2,85$ & $1,1,1,1,85$ &
+\end{tabular}
+\caption{Fourth powers modulo $p$ with sum $0$.}
+\label{tab:fourth}
+\end{table}
+
+\begin{proof}[Proof of Proposition~\ref{prop:primeq}]
+Let $h=(m-1)/2$, and let $E_0,\dots,E_{h-1}$ and $H_0,\dots,H_{h-1}$ be decompositions of two copies of $K_m$ into Hamilton cycles. The points are $V(K_m)\times V(K_m)\times\Z_p$. For $0\le i,j<h$ we write a point as $(u,v,w)$, where $u$ is the coordinate of $E_i$ and $v$ that of $H_j$. For $c\in\Z_p$ let
+\[
+e_i(c),\quad f_j(c),\quad e^+_{ij}(c),\quad e^-_{ij}(c),\quad z(c)
+\]
+be the classes of the steps $(1,0,c)$, $(0,1,c)$, $(1,1,c)$, $(1,-1,c)$ and $(0,0,c)$, the last one for $c\ne0$, with $z(c)=z(-c)$. Every edge lies in exactly one of these classes. For $R\subset\Z_p$ we write $e_i(R)$ for the set of the classes $e_i(c)$, $c\in R$, and similarly for the others. Let $S,X,X'$ be as in Lemma~\ref{lem:sets}.
+
+\emph{Phase 1.} Here $i=j=0$. Let $s_1,\dots,s_{2q}:\Z_m\to\Z_p$ be the rows of a zero $m$-array on $S$, $o_1,o_2,o_3$ the rows of $O(m)$, and $u_1,u_2,u_3$ the rows of $U(p)$. For $1\le g\le2q$ and $1\le l\le3$, where $g$ is also read as an element of $\Z_p$, nonzero because $2q<p$, the torus $(g,l)$ is the image of $\Z_m\times\Z_{mp}$ under the map that sends $(0,0)$ to $(0,0,0)$ and makes the step $(1,o_l(x),s_g(x))$ from $x$ to $x+1$ and the step $(0,u_l(y\bmod p),g)$ from $y$ to $y+1$.
+
+The $m$ steps in the $x$-direction have sum $0$. The sum of $p$ steps in the $y$-direction is $(0,1,0)$ or $(0,-2,0)$, which has order $m$. So the map is well defined. It is injective: $u$ determines $x$; then $w$ determines $y$ modulo $p$, since $g$ is a unit; then $v$ determines $y$.
+
+The torus $(g,l)$ contains all points with $u=x$. So between the levels $u=x$ and $u=x+1$ it contains all edges with $v$-step $o_l(x)$ and $w$-step $s_g(x)$. Over all $g$ and $l$ these are the classes $e_0(S)$, $e^+_{00}(S)$ and $e^-_{00}(S)$, each edge once. On the level $u=x$, the value of $y$ modulo $p$ at a point is determined by $w$ and by the sum of $s_g(0),\dots,s_g(x-1)$, which does not depend on $l$. So at each point of the level the three tori with the same $g$ make the steps $(0,0,g)$, $(0,1,g)$ and $(0,-1,g)$ in some order. Over $1\le g\le2q$ this covers each edge of the classes $z(c)$ and $f_0(c)$, $c\ne0$, once. Phase~1 uses $6q$ tori.
+
+\emph{Blocks.} Let $g_1,g_2$ be two of the steps $(1,0),(0,1),(1,1),(1,-1)$. Their determinant is $\pm1$ or $\pm2$, a unit modulo $m$. Let $P,Q\subset\Z_p$ have the same size, let $P$ have a zero $m$-array and $Q$ a unit $m$-array. By Lemma~\ref{lem:walk} with $t=(0,0,1)$, $x=(g_2,0)$, $y=(g_1,0)$, the unit array for $\alpha$ and the zero array for $\beta$, the classes of $(g_1,c)$, $c\in P$, and $(g_2,c)$, $c\in Q$, decompose into $|P|$ copies of $C_{mp}\cp C_m$. We call this the block $[g_1(P);g_2(Q)]$.
+
+\emph{Phase 2.} The classes left for $i=j=0$ are $f_0(0)$ and $e_0(C)$, $e^+_{00}(C)$, $e^-_{00}(C)$ with $C=\Z_p\setminus S$, $|C|=2q+1$. The set $C\setminus X'$ has $q+1$ elements; let $c$ be a nonzero one and $Y=C\setminus(X'\cup\{c\})$. We use the blocks
+\[
+[e_0(X);e^+_{00}(C\setminus X')],\quad [e^+_{00}(X');e^-_{00}(Y)],\quad [f_0(0);e^-_{00}(c)],\quad [e^-_{00}(X');e_0(C\setminus X)]
+\]
+with $q+1$, $q$, $1$ and $q$ tori. The unit arrays exist by (d), since $q\ge3$. For $(i,j)\neq(0,0)$ we use the blocks $[e^+_{ij}(\Z_p);e^-_{ij}(\Z_p)]$, and for $1\le i<h$ the blocks $[e_i(\Z_p);f_i(\Z_p)]$, with the zero array (c). Now every class is used exactly once.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:E}]
+The condition $mn\equiv1\pmod4$ is necessary. Let it hold. Then $m$ and $n$ are odd, and $k=n/m$ satisfies $k\equiv km^2=mn\equiv1\pmod4$. If $k=1$, use Theorem~\ref{thm:B}. If $k>1$ and $n\le m^2$, then $5\le k\le m$ and Proposition~\ref{prop:quot} with $r=m$ applies. If $k$ is a prime, use Proposition~\ref{prop:primeq}; the excluded pair $(3,17)$ corresponds to $(m,n)=(3,51)$.
+\end{proof}
+
+\subsection{A restriction on symmetric designs}
+
+When $m$ and $n$ are coprime, one may look for designs with a cyclic symmetry that acts on one of the sides. The following result limits this approach.
+
+\begin{proposition}\label{prop:cyc}
+Let $n$ be an odd prime that does not divide $m$, and let an $(m,n)$-torus design, where $n$ may be the longer or the shorter side, have an automorphism of order $n$ without fixed points. Then $n\equiv1\pmod4$, exactly $(n-1)/4$ tori are fixed by it, and the other tori form $(m-1)/4$ orbits of length $n$.
+\end{proposition}
+
+\begin{proof}
+Call the cycles of $C_m\cp C_n$ that run along one factor its \emph{fibres}. Two neighbours of a vertex have a second common neighbour if they lie on different fibres, and none if they lie on the same fibre, since $m$ and $n$ are odd. So an automorphism of $C_m\cp C_n$ maps fibres to fibres, and since $m\ne n$ it permutes the $m$ fibres of length $n$ and induces an automorphism of $C_m$ on them.
+
+Let $\rho$ be the automorphism of the design. Since $n$ is prime, no power of $\rho$ except the identity has a fixed point, so all $m$ orbits on the points have length $n$. Let $f$ be the number of tori fixed by $\rho$ among the $\mu=(mn-1)/4$ tori. Then $f\equiv\mu\pmod n$, and $4f\equiv-1\pmod n$.
+
+Let $T$ be a fixed torus. The automorphism of $C_m$ induced by $\rho$ is trivial because $n\nmid2m=|\Aut(C_m)|$. So $\rho$ rotates each fibre of length $n$ of $T$, and in each point orbit $T$ contains a cycle of length $n$ whose edges form one orbit of $\rho$ on pairs. A point orbit has $(n-1)/2$ orbits of pairs, and the fixed tori are edge-disjoint, so $f\le(n-1)/2$.
+
+Now $4f+1$ is a multiple of $n$ and at most $2n-1$, so $4f+1=n$. Hence $n\equiv1\pmod4$, $f=(n-1)/4$ and $(\mu-f)/n=(m-1)/4$.
+\end{proof}
+
+For example, no $(3,19)$-torus design has an automorphism of order $19$ without fixed points, and no $(7,11)$-torus design has one of order $7$ or $11$ without fixed points.
+
+\section{Computations}\label{sec:comp}
+
+\paragraph{Role of the computations.} The computer is used for the following statements.
+\begin{itemize}
+\item Theorem~\ref{thm:A}, Theorem~\ref{thm:D} and Proposition~\ref{prop:small} assert that explicit labels form designs. The labels are printed in the paper.
+\item The case $k=r=5$ of Proposition~\ref{prop:quot} uses a $(5,25)$-torus design with $31$ tori, which is given as data. Theorem~\ref{thm:E} depends on it only for $(m,n)=(5,25)$, and on the $(3,15)$-torus design only for $(m,n)=(3,15)$.
+\item Proposition~\ref{prop:three} is decided by testing all $112$ candidate maps for each pair of designs. The list is complete because an isomorphism is determined by the image of one grid and by one of the $8$ isomorphisms onto the image.
+\item After Theorem~\ref{thm:D}, the count of $16$ labellings for $n=4$ comes from an exhaustive search, and the statement for $n=8$ from a labelling of the quarter that is given as data.
+\item Remark~\ref{rem:rect} below is an enumeration.
+\end{itemize}
+The designs were found by simulated annealing and backtracking search. No proof depends on how they were found.
+
+\paragraph{Verification.} To verify a design, a program reads the labels, checks that every copy spans all points, lists the edges of all copies, and checks that every pair of points occurs exactly once. All arithmetic is exact. Each design named above was verified by two programs written separately. For Theorems~\ref{thm:A} and~\ref{thm:D} further programs developed the designs from the labels of Figures~\ref{fig:seven} and~\ref{fig:twelve} and compared them with the label files. The tests for Proposition~\ref{prop:three} were carried out by two programs written separately; both compare the complete edge sets of the images of the grids. The verification programs reject corrupted designs.
+
+The constructions in the hand proofs were also implemented, and it was verified that in the resulting designs every copy spans all points and every pair of points occurs exactly once. This was done for Theorem~\ref{thm:B} with $d=2$ and all odd $n\le35$, with $d=4$ and $n=3,5,7$, and with $d=8$ and $n=3$; for Theorem~\ref{thm:C} with $d=2$ and $n=4,8,16,32,64$ and with $(n,d)=(4,3),(16,3),(8,4),(4,6)$; and for $17$ instances of Proposition~\ref{prop:lift}, $17$ of Proposition~\ref{prop:quot} and $15$ of Proposition~\ref{prop:primeq}, among them $(m,p)=(3,29)$ and $(3,41)$. These runs are tests; the proofs do not depend on them.
+
+\paragraph{Formalization.} The explicit designs listed here are verified in Lean~4 with Mathlib. The central definition says that a family of graphs on the points of a graph $G$ splits $G$ into copies of $H$ if each member is isomorphic to $H$, the edge sets of the members are pairwise disjoint, and their union is the edge set of $G$. Lean proves this for the complete graph and an explicit family of copies in the following cases:
+\begin{itemize}
+\item $K_{49}$ and the $14$ grids of Theorem~\ref{thm:A} (\texttt{k49\_design}); the theorem \texttt{k49\_translates} states that these are the seven translates of $A$ and the seven translates of $B$;
+\item $K_{144}$ and $39$ copies of $P_{12}\cp P_{12}$ (\texttt{k144\_design});
+\item $K_{225}$ and $56$ copies of $C_{15}\cp C_{15}$ (\texttt{torus15\_design});
+\item $K_{64}$ and the $18$ grids of an explicit grid design of order $8$ (\texttt{grid8\_design});
+\item the four designs of Table~\ref{tab:small} (\texttt{design\_3\_7}, \texttt{design\_3\_11}, \texttt{design\_3\_15}, \texttt{design\_5\_9});
+\item $K_{125}$ and the $31$ tori of the $(5,25)$-torus design used in Proposition~\ref{prop:quot} (\texttt{design\_5\_25});
+\item the $(3,3)$-, $(5,5)$- and $(7,7)$-torus designs of Theorem~\ref{thm:B} (theorems \texttt{design\_3\_3}, \texttt{design\_5\_5} and \texttt{design\_7\_7}), and with them and the designs of Table~\ref{tab:small} the existence of an $(m,n)$-torus design for every pair $3\le m\le n$ with $mn\equiv1\pmod4$ and $mn\le49$, that is, for $(3,3)$, $(3,7)$, $(3,11)$, $(3,15)$, $(5,5)$, $(5,9)$ and $(7,7)$ (\texttt{torus\_designs\_up\_to\_49});
+\item the second grid design of order $7$ of Proposition~\ref{prop:three} (\texttt{k49\_design\_2}) and the third one (\texttt{k49\_design\_3}); by \texttt{k49\_translates\_2} and \texttt{k49\_translates\_3} each of them consists of the seven translates of two of its grids;
+\item the grid designs of order $4$ and $16$ of Theorem~\ref{thm:C} (\texttt{grid4\_design}, \texttt{grid16\_design}) and the grid design of order $8$ of Section~\ref{sec:twelve} (\texttt{grid8\_quarter\_design}).
+\end{itemize}
+Some general statements are proved in Lean without computation. If a finite graph $G$ splits into $k$ copies of $H$, then $k$ times the number of edges of $H$ is the number of edges of $G$ (\texttt{splits\_card}). For $m,n\ge3$ an $(m,n)$-torus has $2mn$ edges (\texttt{torus\_card\_edges}), and an $(m,n)$-torus design with $k$ tori satisfies $4k+1=mn$ (\texttt{torus\_count}), so $mn\equiv1\pmod4$ (\texttt{torus\_design\_necessary}).
+The finite checks are evaluated by the kernel of Lean, and the proofs use only the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The labels enter as data. Except for the translates in \texttt{k49\_translates}, \texttt{k49\_translates\_2} and \texttt{k49\_translates\_3}, it is not part of the formalization that they arise from the constructions of this paper, and neither are the other general theorems, the non-isomorphism of the three designs of order $7$ and the statements on automorphisms.
+
+\section{Open questions}\label{sec:open}
+
+\begin{question}
+For which $n\equiv0$ or $3\pmod4$ does a grid design of order $n$ exist?
+\end{question}
+
+The answer is yes for $n=7$, $n=12$ and $n=2^k\ge4$, and no for $n=3$ \cite{Danai}. The smallest open orders are $11$, $15$, $19$ and $20$. For $n=11$ the automorphism group of a design has order $1$, $3$ or $11$ by Proposition~\ref{prop:prime}. For $n\equiv0\pmod4$ the question would be settled by an explicit labelling of the quarter in Proposition~\ref{prop:quarter} for all $n=4m$.
+
+\begin{question}
+Does an $(m,n)$-torus design exist for all $m,n\ge3$ with $mn\equiv1\pmod4$?
+\end{question}
+
+We know of no pair for which the answer is negative. Among the pairs with $m\mid n$, the smallest open ones are $(3,27)$ and $(3,51)$. Among coprime pairs, the smallest open ones are $(3,19)$, $(5,13)$, $(3,23)$ and $(7,11)$.
+
+\begin{question}
+Let $n$ be odd and let $d$ be not a power of $2$. When does $K_{n^d}$ decompose into copies of $C_n^{\cp d}$?
+\end{question}
+
+If $n$ is a prime power and $d$ divides $(n^d-1)/(n-1)$, then \cite[Theorem~3]{EPV} and Lemma~\ref{lem:walecki} give a decomposition.
+
+\begin{remark}\label{rem:rect}
+Rectangular path grids are rarer. If $K_{mn}$ decomposes into copies of $P_m\cp P_n$, then the number $2mn-m-n$ of edges of $P_m\cp P_n$ divides $mn(mn-1)/2$. For $2\le m<n$ and $mn\le20000$ this holds only for
+\[
+(m,n)=(6,21),\ (5,45),\ (13,325),\ (28,217),\ (21,861).
+\]
+We do not know whether any of these five pairs has a decomposition.
+\end{remark}
+
+\section*{Acknowledgements}
+Bal\'azs Pej\'o was supported by the J\'anos Bolyai Research Scholarship of the Hungarian Academy of Sciences (BO/00148/26).
+
+\section*{Declaration of generative AI use}
+Bal\'azs Pej\'o, working with Claude Opus, found the results of this paper. Claude Opus wrote the arguments, the programs and the text, and Claude Fable and Claude Mythos checked them. The author takes full responsibility for the content of the published article.
+
+\section*{Data availability statement}
+The supplementary material contains the labels of all explicit designs: the three grid designs of order $7$ of Theorem~\ref{thm:A} and Proposition~\ref{prop:three}, the torus design of order $15$ of Theorem~\ref{thm:B}, the grid designs of order $4$, $8$, $16$ and $32$ of Theorem~\ref{thm:C}, the grid design of order $12$ of Theorem~\ref{thm:D} with its quarter, a quarter for $n=8$, the torus designs of Propositions~\ref{prop:small} and~\ref{prop:quot}, and torus designs for $16$ instances of Proposition~\ref{prop:primeq}. It also contains the programs that build the designs of Sections~\ref{sec:tori} to~\ref{sec:rect}, the programs that decide Proposition~\ref{prop:three}, Remark~\ref{rem:rect} and the count for $n=4$ in Section~\ref{sec:twelve}, a program that recomputes counts, constants and the smallest open cases stated in the text, the verifiers, the controls that must fail, and the Lean~4 formalization described in Section~\ref{sec:comp}. Every design given as a file of labels is checked by a separate verifier that reads only the labels.
+
+{\small\begin{thebibliography}{99}
+\bibitem{Alspach} B. Alspach, The wonderful Walecki construction, \emph{Bull. Inst. Combin. Appl.} \textbf{52} (2008), 7--20.
+\bibitem{Bermond} J.-C. Bermond, Hamiltonian decompositions of graphs, directed graphs and hypergraphs, in: \emph{Advances in Graph Theory} (B. Bollob\'as, ed.), \emph{Ann. Discrete Math.} \textbf{3} (1978), 21--28.
+\bibitem{BLT} M. Buratti, G. J. Lovegrove and T. Traetta, On the full automorphism group of a Hamiltonian cycle system of odd order, \emph{Graphs Combin.} \textbf{31} (2015), 1855--1865.
+\bibitem{Danai} A. Danai, J. Kou, A. Latto, H. Mouli and J. Propp, Scrambling Connections puzzles with finite fields, preprint, arXiv:2601.00165v3 (2026); listed on arXiv under the title ``Grid designs''.
+\bibitem{Edmonds} J. Edmonds, Minimum partition of a matroid into independent subsets, \emph{J. Res. Nat. Bur. Standards Sect. B} \textbf{69B} (1965), 67--72.
+\bibitem{EPV} S. El-Zanati, M. Plantholt and C. Vanden Eynden, Graph decompositions into generalized cubes, \emph{Ars Combin.} \textbf{49} (1998), 237--247.
+\bibitem{GJKKO} S. Glock, F. Joos, J. Kim, D. K\"uhn and D. Osthus, Resolution of the Oberwolfach problem, \emph{J. Eur. Math. Soc.} \textbf{23} (2021), 2511--2547.
+\bibitem{HIK} R. Hammack, W. Imrich and S. Klav\v{z}ar, \emph{Handbook of Product Graphs}, 2nd ed., CRC Press, Boca Raton, 2011.
+\bibitem{MKA} P. P. Mondal, M. R. Kannan and F. Atik, When are standard graph products isomorphic?, preprint, arXiv:2508.04137 (2025).
+\bibitem{MU} J. P. Morgan and N. Uddin, Two-dimensional design for correlated errors, \emph{Ann. Statist.} \textbf{19} (1991), 2160--2182.
+\bibitem{PS} P. Paulraja and S. Sampath Kumar, On Hamilton cycle decompositions of tensor products of graphs, preprint, arXiv:1703.03148 (2017).
+\end{thebibliography}}
+
+\end{document}
